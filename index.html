@@ -2,220 +2,152 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>프리미엄 멀티 로또 생성기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>로리스토어 | 행운의 로또 생성기</title>
     <style>
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
         body {
             font-family: 'Pretendard', sans-serif;
+            background-color: #f0f2f5;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            padding-top: 50px;
-            margin: 0;
-            background-color: #1a1c20;
-            color: #ececed;
             min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
-        h1 { 
-            color: #ffffff; 
-            font-weight: 800;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-
-        .controls {
-            margin-bottom: 30px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            background: #25282e;
-            padding: 20px 30px;
-            border-radius: 50px;
-            border: 1px solid #333;
-        }
-
-        label { font-weight: 600; color: #aaa; }
-
-        input[type="number"] {
-            width: 60px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background: #1a1c20;
-            color: white;
-            font-size: 1.1rem;
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 400px; /* 휴대폰 화면에 딱 맞는 폭 */
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
         }
 
-        button {
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-            color: #4a2f00;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        h1 {
+            font-size: 1.5rem;
+            color: #1a73e8;
+            margin-bottom: 10px;
         }
 
-        button:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(253, 160, 133, 0.4);
+        p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
         }
 
-        button:disabled { background: #444; color: #777; cursor: not-allowed; }
-
-        /* 결과 리스트 영역 */
-        #lotto-list {
+        /* 🎰 로또 공 정렬 (뭉개짐 방지) */
+        .lotto-wrapper {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 100%;
-            max-width: 600px;
-            padding-bottom: 50px;
-        }
-
-        .lotto-row {
-            background: #25282e;
-            padding: 20px;
-            border-radius: 15px;
-            display: flex;
-            gap: 12px;
             justify-content: center;
-            align-items: center;
-            border: 1px solid #333;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes rollIn {
-            0% { transform: translateX(-30px) rotate(-360deg) scale(0); opacity: 0; }
-            100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+            gap: 8px; /* 공 사이 간격 */
+            margin-bottom: 30px;
+            flex-wrap: nowrap; /* 한 줄 유지 */
         }
 
         .ball {
             width: 45px;
             height: 45px;
+            line-height: 45px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
             font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.1);
+            animation: grow 0.3s ease-out;
+        }
+
+        /* 번호대별 색상 (로또 공식 색상) */
+        .ball-1 { background: #fbc400; } /* 1~10 */
+        .ball-11 { background: #69c8f2; } /* 11~20 */
+        .ball-21 { background: #ff7272; } /* 21~30 */
+        .ball-31 { background: #aaa; }    /* 31~40 */
+        .ball-41 { background: #b0d840; } /* 41~45 */
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
             font-size: 1.2rem;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.4), inset 0 -3px 5px rgba(0,0,0,0.3);
-            position: relative;
-            animation: rollIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
         }
 
-        .ball::after {
-            content: ''; position: absolute; top: 4px; left: 50%;
-            transform: translateX(-50%); width: 22px; height: 10px;
-            background: rgba(255,255,255,0.2); border-radius: 50%;
+        button:active {
+            background: #1557b0;
+            transform: scale(0.98);
         }
 
-        .plus { font-size: 1.5rem; font-weight: bold; color: #555; }
+        @keyframes grow {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
 
-        .color-1 { background: radial-gradient(circle at 30% 30%, #ffd700, #b59410); color: #222; }
-        .color-11 { background: radial-gradient(circle at 30% 30%, #3498db, #1d6fa5); }
-        .color-21 { background: radial-gradient(circle at 30% 30%, #e74c3c, #a93226); }
-        .color-31 { background: radial-gradient(circle at 30% 30%, #bdc3c7, #7f8c8d); color: #222; }
-        .color-41 { background: radial-gradient(circle at 30% 30%, #2ecc71, #219150); }
-
-        footer { margin-top: auto; padding: 30px; color: #444; font-size: 0.8rem; }
+        /* 모바일 화면이 아주 작을 때 대응 */
+        @media (max-width: 360px) {
+            .ball { width: 38px; height: 38px; line-height: 38px; font-size: 0.9rem; }
+            .lotto-wrapper { gap: 5px; }
+        }
     </style>
 </head>
 <body>
 
-    <h1>PREMIUM LOTTO</h1>
-    
-    <div class="controls">
-        <label for="count">생성 수량</label>
-        <input type="number" id="count" value="1" min="1" max="10">
-        <button id="btn" onclick="generateMultiLotto()">행운 추출하기</button>
-    </div>
-
-    <div id="lotto-list">
+    <div class="container">
+        <h1>Lotto Number</h1>
+        <p>오늘의 행운을 잡으세요!</p>
+        
+        <div id="lotto-container" class="lotto-wrapper">
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
+            <div class="ball" style="background:#eee; color:#ccc">?</div>
         </div>
 
-    <footer>EST. 2026 LUCKY DRAW</footer>
+        <button onclick="generateNumbers()">번호 생성하기</button>
+    </div>
 
     <script>
-        function getBallColor(num) {
-            if (num <= 10) return 'color-1';
-            if (num <= 20) return 'color-11';
-            if (num <= 30) return 'color-21';
-            if (num <= 40) return 'color-31';
-            return 'color-41';
-        }
-
-        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-        async function generateMultiLotto() {
-            const listContainer = document.getElementById('lotto-list');
-            const countInput = document.getElementById('count');
-            const btn = document.getElementById('btn');
+        function generateNumbers() {
+            const container = document.getElementById('lotto-container');
+            container.innerHTML = ''; // 기존 공 제거
             
-            const totalRows = parseInt(countInput.value);
-            if (isNaN(totalRows) || totalRows < 1) return;
-
-            // 초기화 및 버튼 잠금
-            listContainer.innerHTML = '';
-            btn.disabled = true;
-
-            for (let r = 0; r < totalRows; r++) {
-                // 한 줄(row) 생성
-                const rowDiv = document.createElement('div');
-                rowDiv.className = 'lotto-row';
-                listContainer.appendChild(rowDiv);
-
-                // 번호 추출 로직
-                const candidates = Array.from({length: 45}, (_, i) => i + 1);
-                const picked = [];
-                for (let i = 0; i < 7; i++) {
-                    const idx = Math.floor(Math.random() * candidates.length);
-                    picked.push(candidates.splice(idx, 1)[0]);
-                }
-
-                const mainNums = picked.slice(0, 6).sort((a, b) => a - b);
-                const bonusNum = picked[6];
-
-                // 메인 번호 애니메이션 추가
-                for (let n = 0; n < 6; n++) {
-                    createBall(rowDiv, mainNums[n]);
-                    await sleep(100); 
-                }
-
-                // 플러스 기호
-                const plus = document.createElement('span');
-                plus.className = 'plus';
-                plus.textContent = '+';
-                rowDiv.appendChild(plus);
-                await sleep(50);
-
-                // 보너스 번호
-                createBall(rowDiv, bonusNum);
-                await sleep(200); // 다음 줄 생성 전 약간의 간격
+            let nums = [];
+            while(nums.length < 6) {
+                let r = Math.floor(Math.random() * 45) + 1;
+                if(!nums.includes(r)) nums.push(r);
             }
+            
+            // 번호 정렬
+            nums.sort((a, b) => a - b);
 
-            btn.disabled = false;
+            nums.forEach((n, index) => {
+                setTimeout(() => {
+                    const ball = document.createElement('div');
+                    ball.className = 'ball ' + getColorClass(n);
+                    ball.innerText = n;
+                    container.appendChild(ball);
+                }, index * 100); // 순차적으로 나타나는 효과
+            });
         }
 
-        function createBall(parent, num) {
-            const ball = document.createElement('div');
-            ball.className = `ball ${getBallColor(num)}`;
-            ball.textContent = num;
-            parent.appendChild(ball);
+        function getColorClass(n) {
+            if (n <= 10) return 'ball-1';
+            if (n <= 20) return 'ball-11';
+            if (n <= 30) return 'ball-21';
+            if (n <= 40) return 'ball-31';
+            return 'ball-41';
         }
     </script>
 </body>
