@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RORISTORE | B2B·B2G Supply Specialist</title>
+    
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --accent-color: #f7df1e; /* 시안의 시그니처 옐로우 */
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-color); 
+            font-family: 'Pretendard', sans-serif; 
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            padding: 15px 5%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -1px; cursor: pointer; }
+        nav { display: flex; align-items: center; }
+        nav a { color: var(--text-main); text-decoration: none; margin-left: 30px; font-size: 14px; font-weight: 500; transition: var(--transition); }
+        nav a:hover { color: var(--accent-color); }
+        .email-btn { 
+            background: #fff; color: #000; padding: 10px 22px; border-radius: 30px; 
+            font-weight: 700; transition: var(--transition);
+        }
+        .email-btn:hover { background: var(--accent-color); transform: translateY(-2px); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-tag { color: var(--accent-color); font-size: 14px; margin-bottom: 20px; letter-spacing: 3px; font-weight: 600; text-transform: uppercase; }
+        .hero h1 { font-size: clamp(40px, 8vw, 80px); line-height: 1.1; font-weight: 900; max-width: 900px; margin-bottom: 40px; }
+        .hero h1 span { color: var(--accent-color); font-style: italic; }
+        
+        .cta-btn {
+            background: var(--accent-color);
+            color: #000;
+            padding: 18px 45px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-block;
+            width: fit-content;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(247, 223, 30, 0.3); }
+
+        /* --- Inquiry Section --- */
+        .inquiry-section { padding: 150px 5%; background: var(--bg-color); }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 48px; font-weight: 900; margin-bottom: 10px; }
+        .section-header p { color: var(--text-dim); }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-color);
+            background: #2a2a2a;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 5% 40px;
+            background: #000;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .footer-info { font-size: 13px; color: var(--text-dim); line-height: 2; flex: 1; min-width: 300px; }
+        .footer-logo { font-size: clamp(40px, 10vw, 120px); font-weight: 900; opacity: 0.05; letter-spacing: -5px; user-select: none; }
+
+        @media (max-width: 768px) {
+            header nav { display: none; } /* 모바일 간소화 */
+            .contact-container { padding: 30px; }
+            .hero h1 { font-size: 40px; }
+            footer { gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo" onclick="window.scrollTo(0,0)">RORISTORE®</div>
+        <nav>
+            <a href="#inquiry">Inquiry</a>
+            <a href="mailto:rori@roristore.com" class="email-btn">rori@roristore.com</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-tag">roristore b2b & b2g specialist</div>
+        <h1>YOUR TRUSTED PARTNER FOR SUPPLY <span>(proven)</span> SOLUTIONS.</h1>
+        <a href="#inquiry" class="cta-btn">Submit Inquiry Today →</a>
+    </section>
+
+    <section id="inquiry" class="inquiry-section">
+        <div class="section-header">
+            <h2>GET IN TOUCH.</h2>
+            <p>프로젝트 문의를 남겨주시면 24시간 이내에 전문가가 답변드립니다.</p>
+        </div>
+        
+        <div class="contact-container">
+            <form id="roriForm" action="https://formspree.io/f/your-id" method="POST">
+                <div class="form-group">
+                    <label>Name / Company</label>
+                    <input type="text" name="company" placeholder="성함 또는 업체명을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="답변받을 이메일 주소를 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" placeholder="문의하실 내용을 상세히 적어주세요"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">보내기</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <strong>RORISTORE® SOLUTIONS</strong><br>
+            2026 © ALL RIGHTS RESERVED.<br><br>
+            ADDRESS: SEOUL METROPOLITAN AREA<br>
+            BUSINESS: B2B, B2G SUPPLY & AGENCY
+        </div>
+        <div class="footer-logo">RORISTORE®</div>
+    </footer>
+
+    <script>
+        // 1. 스크롤 시 헤더 스타일 변경
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. 부드러운 스크롤 (Anchor Link)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80, // 헤더 높이만큼 보정
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 3. 폼 전송 시 인터랙션
+        const form = document.getElementById('roriForm');
+        const btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', () => {
+            btn.disabled = true;
+            btn.innerText = '전송 중입니다...';
+            btn.style.background = '#444';
+            btn.style.color = '#fff';
+        });
+    </script>
+</body>
+</html>
